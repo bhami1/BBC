@@ -1,0 +1,15 @@
+@font-face {
+    font-family: 'Satoshi';
+    src: url('/fonts/Satoshi-Bold.ttf');
+    font-weight: normal;
+    font-style: normal;
+  }
+
+body{
+    font-family: Satoshi;
+    background-color: #F9F9F9;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
