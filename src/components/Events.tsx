@@ -1,60 +1,84 @@
-import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import React, { useState } from "react";
 
-interface Event {
-  title: string;
-  date: string;
-  imgSrc: string;
-}
+const events = {
+  25: {
+    title: "Unleash 4.0",
+    date: "25th Nov",
+    image: "/images/unleash.png", // Replace with actual path to your image
+  },
+};
 
-const Events: React.FC = () => {
-  const [events, setEvents] = useState<Event[]>([]);
+export default function CalendarSection() {
+  const [selectedDate, setSelectedDate] = useState(25); // default to 25th
 
-  useEffect(() => {
-    const fetchEvents = async () => {
-      try {
-        const response = await axios.get('http://localhost:5000/api/events');
-        setEvents(response.data);
-      } catch (err) {
-        console.error('Error fetching events:', err);
-      }
-    };
-
-    fetchEvents();
-  }, []);
+  const event = events[selectedDate];
 
   return (
-    <section className="p-10 h-screen bg-custom-white">
+    <div className="min-h-screen bg-gray-50 flex flex-col px-6 py-12 space-y-8">
+      {/* Header */}
       <h2 className="text-2xl font-bold mb-4 ml-32 text-gray-300 text-left">UPCOMING EVENTS</h2>
       <h2 className="text-6xl font-bold mb-4 ml-32 text-gray-500 text-left">Mark Your Calendars</h2>
-      <div className="flex pt-10">
-        {events.length > 0 && (
-          <div className="mx-auto p-6 w-1/4 text-center ml-32 border-black border rounded-2xl bg-blue-100">
-            <img
-              src={events[0].imgSrc}
-              alt={events[0].title}
-              className="w-full object-cover rounded-md"
-            />
-            <p className="mt-2 font-semibold">{events[0].title}</p>
-            <p className="text-gray-600">{events[0].date}</p>
-            <button className="mx-auto mt-4 px-4 py-2 bg-blue-600 text-white rounded-3xl">
+
+      <div className="flex flex-col md:flex-row gap-20 h-full w-5/6 pt-10 mx-auto">
+        {/* Event Card */}
+        <div className="rounded-xl border-dashed border border-black overflow-hidden shadow-sm w-full md:w-1/3 bg-white">
+          <img
+            src={event?.image}
+            alt="event"
+            className="w-full h-[400px] p-5 rounded-3xl object-cover"
+          />
+          <div className="p-4 text-center">
+            <h2 className="font-semibold text-lg text-gray-800">
+              {event?.title || "No event"}
+            </h2>
+            <p className="text-sm text-gray-500">{event?.date || "—"}</p>
+            <button className="mt-4 px-4 py-2 bg-blue-600 text-white rounded-full text-sm hover:bg-blue-700">
               Explore more
             </button>
           </div>
-        )}
-        <div className="calendar mx-auto flex w-1/2 justify-center mr-32">
-          <div className="bg-gradient-to-r from-custom-blue to-custom-indigo p-4 w-full rounded-md text-center">
-            <p className="font-semibold">November 2024</p>
-            <div className="grid grid-cols-7 gap-1 mt-4">
-              {Array.from({ length: 30 }, (_, i) => (
-                <div key={i} className="p-2 bg-white rounded">{i + 1}</div>
-              ))}
+        </div>
+
+        {/* Calendar */}
+        <div className="rounded-2xl bg-gradient-to-br pt-44 from-[#2A4AFF] to-[#0D1DAD] p-6 text-white w-full md:w-2/3">
+          <div className="bg-white rounded-xl text-black w-full">
+            <div className="p-4 text-center font-semibold text-xl">
+              NOVEMBER <span className="font-normal text-gray-500">2024</span>
+            </div>
+
+            {/* Weekdays */}
+            <div className="grid grid-cols-7 px-4 text-center text-xs text-gray-500 mb-2 font-medium">
+              <div>MON</div>
+              <div>TUE</div>
+              <div>WED</div>
+              <div>THU</div>
+              <div>FRI</div>
+              <div>SAT</div>
+              <div>SUN</div>
+            </div>
+
+            {/* Dates */}
+            <div className="grid grid-cols-7 gap-2 px-4 pb-4">
+              {Array.from({ length: 30 }, (_, i) => {
+                const date = i + 1;
+                const isSelected = date === selectedDate;
+                return (
+                  <div
+                    key={date}
+                    onClick={() => setSelectedDate(date)}
+                    className={`text-center py-2 rounded-lg cursor-pointer ${
+                      isSelected
+                        ? "bg-blue-600 text-white font-semibold"
+                        : "bg-white hover:bg-gray-100"
+                    }`}
+                  >
+                    {date}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
-};
-
-export default Events;
+}

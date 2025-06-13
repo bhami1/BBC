@@ -1,57 +1,144 @@
-// src/components/AboutUs.tsx
-import React, { useEffect, useState } from 'react';
-import axios from 'axios';
-import {Link} from 'react-router-dom';
-
-interface AboutUsData {
-  imgSrc: string;
-}
+import React, { useState } from 'react';
+import img1 from '/images/image1.png'
+import img2 from '/images/image2.png'
+import img3 from '/images/image3.png'
 
 const AboutUs: React.FC = () => {
-  const [aboutData, setAboutData] = useState<AboutUsData[]>([]);
+  const [activeTab, setActiveTab] = useState<'introduction' | 'values' | 'mission'>('introduction');
 
-  useEffect(() => {
-    const fetchAboutData = async () => {
-      try {
-        const response = await axios.get('http://localhost:5000/api/about');
-        setAboutData(response.data);
-      } catch (err) {
-        console.error('Error fetching About Us data:', err);
-      }
-    };
-
-    fetchAboutData();
-  }, []);
+  const renderContent = () => {
+    switch (activeTab) {
+      case 'introduction':
+        return (
+          <div className="flex gap-16 pt-8">
+            <div className="mx-auto h-[460px] overflow-hidden w-7/12 ml-32 z-20 bg-gradient-to-r from-custom-blue to-custom-indigo border border-black rounded-2xl">
+            <div className="mt-6 p-16 flex justify-center gap-4">
+            <img
+              src={img1}
+              alt={`Hero Image`}
+              className="w-[300px] h-[450px] border-8 border-white -rotate-12 rounded-2xl"
+            />
+            <img
+                src={img2}
+                alt={`Hero Image`}
+                className="w-[300px] h-[450px] border-8 border-white rounded-2xl z-10 -mt-10 -ml-32"
+            />
+            <img
+                src={img3}
+                alt={`Hero Image`}
+                className="w-[300px] h-[450px] border-8 border-white rotate-12 rounded-2xl -ml-32"
+            /> 
+            </div>
+            </div>
+            <div className="w-1/4 text-left h-[460px] mr-32 border-black border bg-white rounded-2xl">
+              <p className="text-2xl p-4">
+                “We are a community of dynamic and ambitious students
+                who push boundaries, break stereotypes, and embrace
+                challenges head-on with confident belief in our potential.”
+              </p>
+              <p className="text-2xl p-4">
+                Our club is dedicated to nurturing the leadership, public
+                speaking, and personal development skills of every member.
+              </p>
+            </div>
+          </div>
+        );
+      case 'values':
+        return (
+         <div className="flex gap-16 pt-8">
+            <div className="mx-auto h-[460px] overflow-hidden w-7/12 ml-32 z-20 bg-gradient-to-r from-custom-blue to-custom-indigo border border-black rounded-2xl">
+            <div className="mt-6 p-16 flex justify-center gap-4">
+            <img
+              src={img}
+              alt={`Hero Image`}
+              className="w-[300px] h-[450px] border-8 -rotate-12 rounded-2xl"
+            />
+            <img
+                src={img}
+                alt={`Hero Image`}
+                className="w-[300px] h-[450px] border-8 rounded-2xl z-10 -mt-10 -ml-32"
+            />
+            <img
+                src={img}
+                alt={`Hero Image`}
+                className="w-[300px] h-[450px] border-8 rotate-12 rounded-2xl -ml-32"
+            /> 
+            </div>
+            </div>
+            <div className="w-1/4 text-left h-[460px] mr-32 border-black border bg-white rounded-2xl">
+              <p className="text-2xl p-4">
+              "We value inclusivity, curiosity, integrity, and the courage to communicate ideas
+              with clarity and empathy. Our community uplifts each other through constructive feedback,
+              diverse viewpoints, and consistent support."
+              </p>
+            </div>
+          </div>
+        );
+      case 'mission':
+        return (
+          <div className="flex gap-16 pt-8">
+            <div className="mx-auto h-[460px] overflow-hidden w-7/12 ml-32 z-20 bg-gradient-to-r from-custom-blue to-custom-indigo border border-black rounded-2xl">
+            <div className="mt-6 p-16 flex justify-center gap-4">
+            <img
+              src={img}
+              alt={`Hero Image`}
+              className="w-[300px] h-[450px] border-8 -rotate-12 rounded-2xl"
+            />
+            <img
+                src={img}
+                alt={`Hero Image`}
+                className="w-[300px] h-[450px] border-8 rounded-2xl z-10 -mt-10 -ml-32"
+            />
+            <img
+                src={img}
+                alt={`Hero Image`}
+                className="w-[300px] h-[450px] border-8 rotate-12 rounded-2xl -ml-32"
+            /> 
+            </div>
+            </div>
+            <div className="w-1/4 text-left h-[460px] mr-32 border-black border bg-white rounded-2xl">
+              <p className="text-2xl p-4">
+              "Our mission is to create a platform for students to explore their full potential
+              through leadership training, effective communication, and confidence-building experiences
+              that prepare them to become impactful contributors to society."
+              </p>
+            </div>
+          </div>
+        );
+      default:
+        return null;
+    }
+  };
 
   return (
-    <section id="about" className="bg-custom-white h-screen text-gray-800 p-10">
+    <section id="about" className="bg-custom-white min-h-screen text-gray-800 p-10">
       <h2 className="text-2xl font-bold mb-4 ml-32 text-gray-300 text-left">ABOUT US</h2>
       <h2 className="text-6xl pb-6 font-bold mb-4 ml-32 text-gray-500 text-left">Let’s get to know</h2>
-      <p className="text-2xl mb-8 text-left ml-32 text-gray-500"><Link
-      className='hover:text-black active:text-black !important'>Introduction</Link> | 
-      <Link to="#1" className='hover:text-black active:text-black'>Our Values</Link> | <Link
-      className='hover:text-black'>Our Mission</Link></p>
-      <div className='flex gap-16 pt-8'>
-      {aboutData.length > 0 ? (
-          aboutData.map((item, index) => (
-            <div key={index} className="mx-auto w-3/5 ml-32 bg-gradient-to-r from-custom-blue to-custom-indigo border border-black rounded-2xl">
-              <img src={item.imgSrc} alt={`About Us ${index + 1}`} className="w-full h-auto rounded" />
-            </div>
-          ))
-        ) : (
-          <p className="text-2xl p-4">No data available</p>
-        )}
-      <div className='w-1/4 text-left mr-32 border-black border bg-white rounded-2xl'>
-      <p className='text-2xl p-4'>"We are a community of dynamic and ambitious students
-        who push boundaries, break stereotypes, and embrace
-        challenges head-on with confident belief in our potential.
-      </p>
-      <p className='text-2xl p-4'>
-        Our club is dedicated to naturing the leadership, public
-        speaking, and personal development skills of every member.
-      </p>
+
+      {/* Tab Buttons */}
+      <div className="text-2xl mb-8 ml-32 text-gray-500">
+        <button
+          className={`mr-6 hover:text-black ${activeTab === 'introduction' ? 'text-black border-b-2 border-blue-500' : ''}`}
+          onClick={() => setActiveTab('introduction')}
+        >
+          Introduction
+        </button>
+        <button
+          className={`mr-6 hover:text-black ${activeTab === 'values' ? 'text-black border-b-2 border-blue-500' : ''}`}
+          onClick={() => setActiveTab('values')}
+        >
+          Our Values
+        </button>
+        <button
+          className={`hover:text-black ${activeTab === 'mission' ? 'text-black border-b-2 border-blue-500' : ''}`}
+          onClick={() => setActiveTab('mission')}
+        >
+          Our Mission
+        </button>
       </div>
-      </div>
+
+      {/* Dynamic Content */}
+      {renderContent()}
     </section>
   );
 };

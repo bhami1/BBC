@@ -1,45 +1,46 @@
-import React, { useEffect, useState } from 'react';
-import axios from 'axios';
-
-interface Event {
-  id: string;
-  title: string;
-  date: string;
-  imgSrc: string;
-}
+import React from 'react';
+import img1 from '/images/p1.jpg'
+import img2 from '/images/p2.jpg'
+import img3 from '/images/p3.jpg'
+import img4 from '/images/farewell.jpg'
+import img5 from '/images/unleash.jpg'
+import img6 from '/images/avalanche.jpg'
 
 const PastEvents: React.FC = () => {
-  const [events, setEvents] = useState<Event[]>([]);
-
-  useEffect(() => {
-    const fetchImages = async () => {
-      try {
-        console.log("Fetching past events...");
-
-        // Fetch data from your backend
-        const response = await axios.get('http://localhost:5000/api/past-events');
-        
-        console.log("Response received:", response);  // Log the whole response
-        setEvents(response.data);  // Set the events if data is present
-
-        // Check if the data is valid
-        if (response.data && response.data.length > 0) {
-          console.log("Events data:", response.data);  // Log the events data
-        } else {
-          console.log("No events found.");
-        }
-      } catch (err: any) {
-        console.error("Error details:", err.response?.status, err.response?.data);  // Log error response
-      }
-    };
-
-    fetchImages();
-  }, []);
-
-  console.log("Current events state:", events);  // Log the events state after setting
+  const events=[{
+    id: 'ok',
+    title: 'event',
+    date: 'date',
+    imgSrc: img1,
+  }, {
+    id: 'ok',
+    title: 'event',
+    date: 'date',
+    imgSrc: img2,
+  }, {
+    id: 'ok',
+    title: 'event',
+    date: 'date',
+    imgSrc: img3,
+  },{
+    id: 'ok',
+    title: 'event',
+    date: 'date',
+    imgSrc: img4,
+  },{
+    id: 'ok',
+    title: 'event',
+    date: 'date',
+    imgSrc: img5,
+  },{
+    id: 'ok',
+    title: 'event',
+    date: 'date',
+    imgSrc: img6,
+  }]
 
   return (
-    <section className="h-screen bg-custom-white p-10">
+    <section className="h-screen bg-custom-white mb-24 p-10">
       <h2 className="text-2xl font-bold mb-4 ml-32 text-gray-300 text-left">PAST EVENTS</h2>
       <h2 className="text-6xl font-bold mb-4 ml-32 text-gray-500 text-left">Refreshing Memories</h2>
       <div className="mx-32 m-10 flex">

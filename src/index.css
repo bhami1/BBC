@@ -7,7 +7,7 @@
 
 body{
     font-family: Satoshi;
-    background-color: #F9F9F9;
+    background-color: white
 }
 
 @tailwind base;
