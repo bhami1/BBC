@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import DotPattern from "./DotPattern";
 
 const events = {
   25: {
@@ -8,10 +9,25 @@ const events = {
   },
 };
 
-export default function CalendarSection() {
-  const [selectedDate, setSelectedDate] = useState(25); // default to 25th
+const now = new Date();
 
+const months = [
+  "JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE",
+  "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"
+];
+
+const month = months[now.getMonth()]
+
+function getDaysInMonth(monthIndex, year) {
+  return new Date(year, monthIndex + 1, 0).getDate();
+}
+
+export default function CalendarSection() {
+  const [selectedDate, setSelectedDate] = useState(now.getDate()); // default to 25th
   const event = events[selectedDate];
+  const currentMonthIndex = now.getMonth();
+  const currentYear = now.getFullYear();
+  const daysInMonth = getDaysInMonth(currentMonthIndex, currentYear);
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col px-6 py-12 space-y-8">
@@ -32,17 +48,22 @@ export default function CalendarSection() {
               {event?.title || "No event"}
             </h2>
             <p className="text-sm text-gray-500">{event?.date || "—"}</p>
+            <a href="link">
             <button className="mt-4 px-4 py-2 bg-blue-600 text-white rounded-full text-sm hover:bg-blue-700">
-              Explore more
+              Explore more 
             </button>
+            </a>
           </div>
         </div>
 
         {/* Calendar */}
-        <div className="rounded-2xl bg-gradient-to-br pt-44 from-[#2A4AFF] to-[#0D1DAD] p-6 text-white w-full md:w-2/3">
-          <div className="bg-white rounded-xl text-black w-full">
-            <div className="p-4 text-center font-semibold text-xl">
-              NOVEMBER <span className="font-normal text-gray-500">2024</span>
+        <div className="rounded-2xl px-20 overflow-hidden bg-gradient-to-br from-[#2A4AFF] to-[#0D1DAD] text-white w-full md:w-2/3">
+        <DotPattern size={300} color="rgba(255, 255, 255, 0.2)" style={{ marginTop:'-25%', marginLeft: '-30%', paddingBottom:'20' }} />
+        <DotPattern size={200} color="rgba(255, 255, 255, 0.2)" style={{ marginTop:'-30%', marginLeft: '25%', paddingBottom:'30' }} />
+        <DotPattern size={200} color="rgba(255, 255, 255, 0.3)" style={{ marginTop:'-20%', marginLeft: '95%', paddingBottom:'10' }} />
+          <div className="bg-white overflow-hidden rounded-xl pb-5 -mb-10 text-black w-full">
+            <div className="p-6 text-center text-blue-600 text-4xl font-semibold">
+              {month} <span className="font-normal text-xl text-gray-500">2024</span>
             </div>
 
             {/* Weekdays */}
@@ -58,7 +79,7 @@ export default function CalendarSection() {
 
             {/* Dates */}
             <div className="grid grid-cols-7 gap-2 px-4 pb-4">
-              {Array.from({ length: 30 }, (_, i) => {
+              {Array.from({ length: daysInMonth }, (_, i) => {
                 const date = i + 1;
                 const isSelected = date === selectedDate;
                 return (

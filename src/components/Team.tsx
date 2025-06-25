@@ -20,6 +20,7 @@ const teamData = {
   ],
   "Student Advisors": [],
   "Program Team": [],
+  "Web Team": [],
   "Design & Media": [],
   "Content Team": [],
   "Documentation Team": [],
@@ -50,7 +51,7 @@ export default function SailorsOfBBC() {
   const teamList = Object.keys(teamData);
 
   return (
-    <div className="min-h-screen bg-gray-50 px-6 py-12">
+    <div className="min-h-screen bg-gray-50 px-10 py-12">
       <h2 className="text-2xl font-bold mb-4 ml-32 text-gray-300 text-left">OUR TEAM</h2>
       <h2 className="text-6xl font-bold mb-4 ml-32 text-gray-500 text-left">Sailors Of BBC</h2>
 

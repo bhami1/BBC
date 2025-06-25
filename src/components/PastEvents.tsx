@@ -8,39 +8,39 @@ import img6 from '/images/avalanche.jpg'
 
 const PastEvents: React.FC = () => {
   const events=[{
-    id: 'ok',
+    id: '1',
     title: 'event',
     date: 'date',
     imgSrc: img1,
   }, {
-    id: 'ok',
+    id: '2',
     title: 'event',
     date: 'date',
     imgSrc: img2,
   }, {
-    id: 'ok',
+    id: '3',
     title: 'event',
     date: 'date',
     imgSrc: img3,
   },{
-    id: 'ok',
+    id: '4',
     title: 'event',
     date: 'date',
     imgSrc: img4,
   },{
-    id: 'ok',
+    id: '5',
     title: 'event',
     date: 'date',
     imgSrc: img5,
   },{
-    id: 'ok',
+    id: '',
     title: 'event',
     date: 'date',
     imgSrc: img6,
   }]
 
   return (
-    <section className="h-screen bg-custom-white mb-24 p-10">
+    <section className="min-h-screen bg-custom-white p-10">
       <h2 className="text-2xl font-bold mb-4 ml-32 text-gray-300 text-left">PAST EVENTS</h2>
       <h2 className="text-6xl font-bold mb-4 ml-32 text-gray-500 text-left">Refreshing Memories</h2>
       <div className="mx-32 m-10 flex">

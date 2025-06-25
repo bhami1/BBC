@@ -12,9 +12,9 @@ const HeroSection: React.FC = () => {
       <DotPattern size={200} color="rgba(255, 255, 255, 0.2)" style={{ position: 'absolute', bottom: '-10%', left: '-5%' }} />
       <DotPattern size={200} color="rgba(255, 255, 255, 0.3)" style={{ position: 'absolute', bottom: '-10%', left: '20%' }} />
       <div className="ml-96 my-36 text-left">
-        <h1 className="text-5xl ml-10 font-bold">HEY PEEPS!</h1>
+        <h1 className="text-5xl ml-10 font-bold">HEY THERE!</h1>
         <h2 className="mt-4 ml-10 text-4xl">Unleash yourself with BBC</h2>
-        <div className="mt-20 p-16 flex ml-28 justify-center gap-4">
+        <div className="mt-24 p-16 flex ml-28 justify-center gap-4">
           <img
               src={img1}
               alt={`Hero Image`}
