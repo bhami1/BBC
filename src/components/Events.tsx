@@ -1,11 +1,11 @@
 import { useState } from "react";
 import DotPattern from "./DotPattern";
 
-const events = {
+const events: { [key: number]: { title: string; date: string; image: string } } = {
   25: {
     title: "Unleash 4.0",
     date: "25th Nov",
-    image: "/images/unleash.png", // Replace with actual path to your image
+    image: "/images/unleash.png",
   },
 };
 
@@ -18,7 +18,7 @@ const months = [
 
 const month = months[now.getMonth()]
 
-function getDaysInMonth(monthIndex, year) {
+function getDaysInMonth(monthIndex : number, year : number) {
   return new Date(year, monthIndex + 1, 0).getDate();
 }
 

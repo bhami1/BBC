@@ -1,7 +1,13 @@
 import { useState } from "react";
 
-const teamData = {
-  Convenors: [
+type TeamMember = {
+  name: string;
+  role: string;
+  image: string;
+};
+
+const teamData: { [key: string]: TeamMember[] } =  {
+  "Convenors": [
     {
       name: "Mohamed Haneen",
       role: "CONVENOR",
@@ -28,7 +34,9 @@ const teamData = {
   "Department Reps": [],
 };
 
-const TeamCard = ({ name, role, image }) => (
+type TeamCardProps = TeamMember;
+
+const TeamCard = ({ name, role, image }: TeamCardProps) => (
   <div className="flex flex-col items-center">
     <div className="relative">
     <div className="w-80 h-80 rounded-full bg-blue-600">
