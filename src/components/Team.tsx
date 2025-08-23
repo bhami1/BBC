@@ -5,14 +5,14 @@ import { useState } from "react";
 // (Assuming same TeamMember type and teamData structure as before)
 type TeamMember = { name: string; role: string; image: string; };
 const teamData: { [key: string]: TeamMember[] } =  {
-  "Convenors": [ { name: "Karthika", role: "CO-CONVENOR", image: "/executive/Karthika Raj .jpg", }, { name: "Adithyan A S", role: "CONVENOR", image: "/executive/Adithyan A S.jpg", }, { name: "Amina", role: "CO-CONVENOR", image: "/executive/Amina Jubair.jpg", }, { name: "Shivahari", role: "CO-CONVENOR", image: "/executive/Shivahari Pradeepkumar.jpg", }, { name: "Akther", role: "CO-CONVENOR", image: "/executive/Mohamed Akther.jpg", }, ],
-  "Student Advisors": [ { name: "Pranav", role: "Student Advisor", image: "/executive/bbclogo2.png", }],
+  "Convenors": [ { name: "Karthika", role: "CO-CONVENOR", image: "/executive/Karthika Raj .jpg", }, { name: "Adithyan A S", role: "CONVENOR", image: "/executive/Adithyan A S.jpg", }, { name: "Amina", role: "CO-CONVENOR", image: "/executive/Amina Jubair.jpg", }, ],
+  "Student Advisors": [ { name: "Pranav", role: "Student Advisor", image: "/executive/Pranav.jpg", }],
   "Program Team": [ { name: "Abhinandana", role: "Event Coordinator", image: "/executive/Abhinandana.jpg", }, { name: "Ephrem", role: "Event Sub-Coordinator", image: "/executive/Ephrem Mathews.jpg", }, ],
   "Web Team": [ { name: "Naveed Niaz", role: "Web Team Co-Lead", image: "/executive/bbclogo2.png", }, { name: "Anjitha", role: "Web Team Co-Lead", image: "/executive/bbclogo2.png", }, ],
   "Design & Media": [ { name: "Greeshma", role: "Design Head", image: "/executive/Greeshma.jpg", }, { name: "Nani", role: "Media Head", image: "/executive/Nani B Anand.jpg", }, ],
   "Content Team": [ { name: "Suparna", role: "Content Head", image: "/executive/Suparna R.jpg", }, ],
-  "Documentation Team": [],
-  "Marketing Team": [ { name: "Sheba", role: "PR Head", image: "/executive/Sheba Fathima S.jpg", }, ],
+  "Documentation Team": [ { name: "Shivahari", role: "J-SEC", image: "/executive/Shivahari Pradeepkumar.jpg", }, { name: "Akther", role: "G-SEC", image: "/executive/Mohamed Akther.jpg", },],
+  "Marketing Team": [ { name: "Sheba", role: "PR Head", image: "/executive/Sheba Fathima S .jpg", }, ],
   "Department Reps": [],
 };
 

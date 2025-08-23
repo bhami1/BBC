@@ -19,8 +19,8 @@ const ContactSection = () => {
 
   return (
     <section className="min-h-screen sm:p-10 px-4 pt-10 font-satoshi bg-gray-50">
-    <h2 className="text-2xl font-bold mb-4 sm:ml-32 text-gray-300 text-center">CONTACT US</h2>
-      <h2 className="sm:text-6xl text-4xl font-bold mb-4 sm:ml-32 text-gray-500 text-center">Have Any Queries?</h2>
+    <h2 className="text-2xl font-bold mb-4 sm:ml-32 text-gray-300 text-center sm:text-left">CONTACT US</h2>
+      <h2 className="sm:text-6xl text-4xl font-bold mb-4 sm:ml-32 text-gray-500 text-center sm:text-left">Have Any Queries?</h2>
       <div className="flex mt-10 sm:mx-32 flex-col md:flex-row">
         <div className="w-full md:w-2/5 bg-gradient-to-r from-custom-blue to-custom-indigo text-white p-6 sm:p-10">
           <h2 className="text-3xl sm:text-2xl font-semibold">Contact Information</h2>

@@ -17,7 +17,7 @@ const PastEvents: React.FC = () => {
   ];
 
   return (
-    <section className="min-h-screen bg-white p-4 lg:p-10">
+    <section className="min-h-screen bg-gray-50 p-4 lg:p-10">
       {/* Responsive Headings */}
       <div className="text-center lg:text-left lg:ml-32">
         <h2 className="text-2xl font-bold mb-4 text-gray-300">PAST EVENTS</h2>

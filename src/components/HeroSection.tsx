@@ -1,38 +1,59 @@
 import React from 'react';
 import DotPattern from '../components/DotPattern';
-import img1 from '/images/kattan.png'
-import img2 from '/images/unleash.png'
-import img3 from '/images/choice.png'
+import img1 from '/images/kattan.png';
+import img2 from '/images/unleash.png';
+import img3 from '/images/choice.png';
 
 const HeroSection: React.FC = () => {
-
   return (
-    <section className="h-screen bg-gradient-to-r from-custom-blue to-custom-indigo overflow-hidden text-white py-20">
-      <div className="sm:flex -z-10 hidden">
-      <DotPattern size={350} color="rgba(255, 255, 255, 0.2)" style={{ position: 'absolute', top: '15%', left: '15%', zIndex: '1' }} />
-      <DotPattern size={200} color="rgba(255, 255, 255, 0.2)" style={{ position: 'absolute', bottom: '-10%', left: '-5%', zIndex: '1' }} />
-      <DotPattern size={200} color="rgba(255, 255, 255, 0.3)" style={{ position: 'absolute', bottom: '-10%', left: '20%', zIndex: '1' }} />
-      </div>
-      <div className="sm:ml-96 sm:my-36 sm:text-left">
-        <h1 className="sm:text-5xl sm:ml-10 font-bold mt-14 ml-10 text-4xl">HEY THERE!</h1>
-        <h2 className="sm:mt-4 sm:ml-10 sm:text-4xl text-3xl ml-10 mt-2">Unleash yourself with BBC</h2>
-        <div className="sm:mt-24 mt-20 p-16 flex sm:ml-28 ml-24 justify-center sm:gap-4 gap-2">
-          <img
-              src={img1}
-              alt={`Hero Image`}
-              className="sm:w-[290px] sm:h-[450px] h-[250px] border-8 bg-white sm:mt-0 mt-14 rounded-2xl z-10"
-          />
-          <img
-              src={img2}
-              alt={`Hero Image`}
-              className="sm:w-[290px] sm:h-[450px] h-[250px] border-8 bg-white rounded-2xl z-20 mt-8 sm:-mt-10 -ml-20"
-          />
-          <img
-              src={img3}
-              alt={`Hero Image`}
-              className="sm:w-[290px] sm:h-[450px] h-[250px] border-8 bg-white rounded-2xl sm:mt-0 mt-14 z-10 -ml-20"
-          /> 
+    <section className="relative h-screen bg-gradient-to-r from-custom-blue to-custom-indigo text-white overflow-hidden">
+      
+      {/* Background Dot Patterns */}
+      <div className="absolute inset-0 z-0">
+        <div className="hidden sm:block">
+          <DotPattern size={350} color="rgba(255, 255, 255, 0.2)" style={{ position: 'absolute', top: '15%', left: '15%' }} />
+          <DotPattern size={200} color="rgba(255, 255, 255, 0.2)" style={{ position: 'absolute', bottom: '-10%', left: '-5%' }} />
+          <DotPattern size={200} color="rgba(255, 255, 255, 0.3)" style={{ position: 'absolute', bottom: '-10%', left: '20%' }} />
         </div>
+      </div>
+
+      {/* Main Content Wrapper */}
+      <div className="relative z-10 h-full w-full p-8 sm:p-16 lg:p-24">
+
+        {/* Text Content (positioned top-left) */}
+        <div className="relative">
+          <h1 className="sm:text-5xl sm:ml-80 sm:mt-32 mt-24 font-bold text-4xl">HEY THERE!</h1>
+        <h2 className="sm:mt-4 sm:ml-80 sm:text-4xl text-3xl mt-2">Unleash yourself with BBC</h2>
+        </div>
+
+        {/* Image Cluster (positioned bottom-right) */}
+        <div className="absolute bottom-0 right-0 h-[50%] w-[90%] sm:h-[70%] sm:w-[65%] md:w-[55%]">
+          
+          {/* Card 1 (Left) */}
+          <img
+            src={img1}
+            alt="Abstract line art"
+            className="absolute -bottom-[10%] sm:left-[0%] left-[10vw] w-[160px] h-[250px] sm:w-[290px] sm:h-[450px] 
+                       border-8 bg-white rounded-2xl z-10"
+          />
+
+          {/* Card 2 (Center, Raised) */}
+          <img
+            src={img2}
+            alt="Rocket in space illustration"
+            className="absolute -bottom-[6%] sm:left-[20vw] left-[50vw] -translate-x-1/2 w-[160px] h-[250px] sm:w-[290px] sm:h-[450px] 
+                       border-8 bg-white rounded-2xl z-20"
+          />
+
+          {/* Card 3 (Right) */}
+          <img
+            src={img3}
+            alt="Cartoon boy with a backpack"
+            className="absolute -bottom-[10%] right-[0%] sm:right-[15vw] w-[160px] h-[250px] sm:w-[290px] sm:h-[450px] 
+                       border-8 bg-white rounded-2xl z-10"
+          />
+        </div>
+
       </div>
     </section>
   );

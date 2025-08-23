@@ -32,7 +32,7 @@ const AboutUs: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabName>('introduction');
 
   return (
-    <section id="about" className="bg-white min-h-screen text-gray-800 p-4 lg:p-10">
+    <section id="about" className="bg-gray-50 min-h-screen text-gray-800 p-4 lg:p-10">
       {/* Responsive Headings */}
       <div className="text-center lg:text-left lg:ml-32">
         <h2 className="text-2xl font-bold mb-4 text-gray-300">ABOUT US</h2>
