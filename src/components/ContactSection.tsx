@@ -11,23 +11,10 @@ const ContactSection = () => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-
-    emailjs
-      .send(
-        'service_fioiiar', // Replace with your EmailJS service ID
-        'template_gthhcnq', // Replace with your EmailJS template ID
-        formData,           // Form data to send
-        'FTzvCpB38ZoHlHhUc'      // Replace with your EmailJS user ID
-      )
-      .then(() => {
-        alert('Message sent successfully!');
-      })
-      .catch(() => {
-        alert('Failed to send the message. Please try again later.');
-      });
+    console.log(formData);
+    setFormData({ name: '', email: '', phone: '', message: '' });
   };
 
   return (
