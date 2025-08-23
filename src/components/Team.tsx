@@ -1,90 +1,57 @@
+// src/components/Team.tsx
+
 import { useState } from "react";
 
-type TeamMember = {
-  name: string;
-  role: string;
-  image: string;
-};
-
+// (Assuming same TeamMember type and teamData structure as before)
+type TeamMember = { name: string; role: string; image: string; };
 const teamData: { [key: string]: TeamMember[] } =  {
-  "Convenors": [
-    {
-      name: "Mohamed Haneen",
-      role: "CONVENOR",
-      image: "/images/image1.png",
-    },
-    {
-      name: "Adithyan A S",
-      role: "CO-CONVENOR",
-      image: "/images/image2.png",
-    },
-    {
-      name: "Anjali Manikandan",
-      role: "CO-CONVENOR",
-      image: "/images/p1.jpg",
-    },
-  ],
-  "Student Advisors": [],
-  "Program Team": [],
-  "Web Team": [],
-  "Design & Media": [],
-  "Content Team": [],
+  "Convenors": [ { name: "Karthika", role: "CO-CONVENOR", image: "/executive/Karthika Raj .jpg", }, { name: "Adithyan A S", role: "CONVENOR", image: "/executive/Adithyan A S.jpg", }, { name: "Amina", role: "CO-CONVENOR", image: "/executive/Amina Jubair.jpg", }, { name: "Shivahari", role: "CO-CONVENOR", image: "/executive/Shivahari Pradeepkumar.jpg", }, { name: "Akther", role: "CO-CONVENOR", image: "/executive/Mohamed Akther.jpg", }, ],
+  "Student Advisors": [ { name: "Pranav", role: "Student Advisor", image: "/executive/bbclogo2.png", }],
+  "Program Team": [ { name: "Abhinandana", role: "Event Coordinator", image: "/executive/Abhinandana.jpg", }, { name: "Ephrem", role: "Event Sub-Coordinator", image: "/executive/Ephrem Mathews.jpg", }, ],
+  "Web Team": [ { name: "Naveed Niaz", role: "Web Team Co-Lead", image: "/executive/bbclogo2.png", }, { name: "Anjitha", role: "Web Team Co-Lead", image: "/executive/bbclogo2.png", }, ],
+  "Design & Media": [ { name: "Greeshma", role: "Design Head", image: "/executive/Greeshma.jpg", }, { name: "Nani", role: "Media Head", image: "/executive/Nani B Anand.jpg", }, ],
+  "Content Team": [ { name: "Suparna", role: "Content Head", image: "/executive/Suparna R.jpg", }, ],
   "Documentation Team": [],
-  "Marketing Team": [],
+  "Marketing Team": [ { name: "Sheba", role: "PR Head", image: "/executive/Sheba Fathima S.jpg", }, ],
   "Department Reps": [],
 };
 
-type TeamCardProps = TeamMember;
-
-const TeamCard = ({ name, role, image }: TeamCardProps) => (
+const TeamCard = ({ name, role, image }: TeamMember) => (
   <div className="flex flex-col items-center">
-    <div className="relative">
-    <div className="w-80 h-80 rounded-full bg-blue-600">
-      <img
-        src={image}
-        alt={name}
-        className="w-80 h-80 p-6 object-cover rounded-full"
-      />
-    </div>
+    <div className="w-64 h-64 md:w-80 md:h-80 rounded-full bg-blue-600 p-4 md:p-4">
+      <img src={image || '/executive/bbclogo2.png'} className="w-full h-full object-cover rounded-full" />
     </div>
     <p className="mt-4 font-semibold text-gray-800 text-center">{name}</p>
-    <div className="mt-1 border border-gray-500 px-3 py-0.5 rounded text-xs font-medium">
-      {role}
-    </div>
+    <div className="mt-1 border border-gray-500 px-3 py-0.5 rounded text-xs font-medium">{role}</div>
   </div>
 );
 
-export default function SailorsOfBBC() {
+export default function Team() {
   const [selectedTeam, setSelectedTeam] = useState("Convenors");
   const teamList = Object.keys(teamData);
 
   return (
-    <div className="min-h-screen bg-gray-50 px-10 py-12">
-      <h2 className="text-2xl font-bold mb-4 ml-32 text-gray-300 text-left">OUR TEAM</h2>
-      <h2 className="text-6xl font-bold mb-4 ml-32 text-gray-500 text-left">Sailors Of BBC</h2>
+    <div id="team" className="min-h-screen bg-gray-50 px-4 sm:px-20 py-12">
+      <div className="text-center md:text-left md:ml-32">
+        <h2 className="text-2xl font-bold mb-4 text-gray-300">OUR TEAM</h2>
+        <h2 className="text-4xl md:text-6xl font-bold text-gray-500">Sailors Of BBC</h2>
+      </div>
 
-      <div className="flex flex-col lg:flex-row justify-center mt-24 gap-20">
-        <div className="flex flex-wrap justify-center gap-12">
+      <div className="flex flex-col-reverse lg:flex-row justify-center mt-12 md:mt-24 gap-12">
+        {/* Team Member Grid (Left side on desktop) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-12 flex-1 justify-items-center">
           {teamData[selectedTeam].length > 0 ? (
-            teamData[selectedTeam].map((member) => (
-              <TeamCard key={member.name} {...member} />
-            ))
+            teamData[selectedTeam].map((member) => <TeamCard key={member.name} {...member} />)
           ) : (
-            <p className="text-gray-500 text-center text-lg">No members added yet.</p>
+            <p className="text-gray-500 col-span-full text-center text-lg">No members added yet.</p>
           )}
         </div>
 
-        <div className="flex flex-col gap-2 items-start">
+        {/* Team Selection Buttons (Right side on desktop) */}
+        <div className="flex flex-col gap-2 items-center lg:items-start">
           {teamList.map((item) => (
-            <button
-              key={item}
-              onClick={() => setSelectedTeam(item)}
-              className={`px-4 py-2 w-72 h-14 text-xl rounded-md text-left font-medium border transition-all duration-200 ${
-                selectedTeam === item
-                  ? "bg-blue-600 text-white"
-                  : "bg-white text-gray-700 hover:bg-gray-100"
-              }`}
-            >
+            <button key={item} onClick={() => setSelectedTeam(item)}
+              className={`px-4 py-2 w-72 h-14 text-xl rounded-md text-left font-medium border transition-all duration-200 ${selectedTeam === item ? "bg-blue-600 text-white" : "bg-white text-gray-700 hover:bg-gray-100"}`}>
               {item}
             </button>
           ))}
