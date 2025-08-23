@@ -25,8 +25,8 @@ const ContactSection = () => {
         <div className="w-full md:w-2/5 bg-gradient-to-r from-custom-blue to-custom-indigo text-white p-6 sm:p-10">
           <h2 className="text-3xl sm:text-2xl font-semibold">Contact Information</h2>
           <p className='mt-5'>Ask your queries or share your ideas</p>
-          <p className="mt-20">Phone: 9090909090</p>
-          <p className="mt-5">Email: club@organization.com</p>
+          <p className="mt-20">Phone: +917012826173</p>
+          <p className="mt-5">Email: cetbbcclub@cet.ac.in</p>
           <p className='mt-5'>College of Engineering Trivandrum<br></br>
           SreeKaryam P.O.</p>
         </div>
