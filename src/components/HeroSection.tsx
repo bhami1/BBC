@@ -8,7 +8,7 @@ const HeroSection: React.FC = () => {
 
   return (
     <section className="h-screen bg-gradient-to-r from-custom-blue to-custom-indigo overflow-hidden text-white py-20">
-      <div className="sm:flex -z-10">
+      <div className="sm:flex -z-10 hidden">
       <DotPattern size={350} color="rgba(255, 255, 255, 0.2)" style={{ position: 'absolute', top: '15%', left: '15%', zIndex: '1' }} />
       <DotPattern size={200} color="rgba(255, 255, 255, 0.2)" style={{ position: 'absolute', bottom: '-10%', left: '-5%', zIndex: '1' }} />
       <DotPattern size={200} color="rgba(255, 255, 255, 0.3)" style={{ position: 'absolute', bottom: '-10%', left: '20%', zIndex: '1' }} />
