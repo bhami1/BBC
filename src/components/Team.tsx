@@ -17,12 +17,16 @@ const teamData: { [key: string]: TeamMember[] } =  {
 };
 
 const TeamCard = ({ name, role, image }: TeamMember) => (
-  <div className="flex flex-col items-center">
-    <div className="w-64 h-64 md:w-80 md:h-80 rounded-full bg-blue-600 p-4 md:p-4">
-      <img src={image || '/executive/bbclogo2.png'} className="w-full h-full object-cover rounded-full" />
+  <div className="group flex flex-col items-center cursor-pointer">
+    <div className="w-64 h-64 md:w-80 md:h-80 rounded-full bg-blue-600 p-3 md:p-4 shadow-md group-hover:shadow-2xl group-hover:scale-105 group-hover:ring-4 group-hover:ring-blue-400/30 transition-all duration-300 overflow-hidden">
+      <img
+        src={image || '/executive/bbclogo2.png'}
+        alt={name}
+        className="w-full h-full object-cover rounded-full transition-transform duration-500 group-hover:scale-110"
+      />
     </div>
-    <p className="mt-4 font-semibold text-gray-800 text-center">{name}</p>
-    <div className="mt-1 border border-gray-500 px-3 py-0.5 rounded text-xs font-medium">{role}</div>
+    <p className="mt-4 font-semibold text-gray-800 text-center text-lg group-hover:text-blue-600 transition-colors duration-200">{name}</p>
+    <div className="mt-1 border border-gray-400 px-3 py-0.5 rounded-full text-xs font-medium text-gray-600 group-hover:border-blue-500 group-hover:text-blue-600 transition-colors duration-200">{role}</div>
   </div>
 );
 
@@ -51,7 +55,7 @@ export default function Team() {
         <div className="flex flex-col gap-2 items-center lg:items-start">
           {teamList.map((item) => (
             <button key={item} onClick={() => setSelectedTeam(item)}
-              className={`px-4 py-2 w-72 h-14 text-xl rounded-md text-left font-medium border transition-all duration-200 ${selectedTeam === item ? "bg-blue-600 text-white" : "bg-white text-gray-700 hover:bg-gray-100"}`}>
+              className={`px-5 py-2 w-72 h-14 text-xl rounded-xl text-left font-medium border shadow-sm transition-all duration-200 hover:translate-x-1.5 ${selectedTeam === item ? "bg-blue-600 text-white shadow-md border-blue-600" : "bg-white text-gray-700 hover:bg-gray-100 border-gray-200"}`}>
               {item}
             </button>
           ))}

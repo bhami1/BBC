@@ -5,9 +5,40 @@
     font-style: normal;
   }
 
-body{
-    font-family: Satoshi;
-    background-color: white
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Satoshi;
+  background-color: white;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 4s ease-in-out infinite;
+}
+
+@keyframes float-subtle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-float-subtle {
+  animation: float-subtle 6s ease-in-out infinite;
 }
 
 @tailwind base;

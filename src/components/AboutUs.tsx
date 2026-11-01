@@ -42,19 +42,19 @@ const AboutUs: React.FC = () => {
       {/* Responsive Tab Buttons */}
       <div className="text-lg lg:text-2xl mb-2 flex justify-center lg:justify-start lg:ml-32 text-gray-500">
         <button
-          className={`mr-4 lg:mr-6 pb-1 hover:text-black ${activeTab === 'introduction' ? 'text-black border-b-2 border-blue-500' : ''}`}
+          className={`mr-4 lg:mr-6 pb-1 transition-all duration-200 hover:-translate-y-0.5 hover:text-black ${activeTab === 'introduction' ? 'text-black border-b-2 border-blue-500 font-semibold' : ''}`}
           onClick={() => setActiveTab('introduction')}
         >
           Introduction
         </button>
         <button
-          className={`mr-4 lg:mr-6 pb-1 hover:text-black ${activeTab === 'values' ? 'text-black border-b-2 border-blue-500' : ''}`}
+          className={`mr-4 lg:mr-6 pb-1 transition-all duration-200 hover:-translate-y-0.5 hover:text-black ${activeTab === 'values' ? 'text-black border-b-2 border-blue-500 font-semibold' : ''}`}
           onClick={() => setActiveTab('values')}
         >
           Our Values
         </button>
         <button
-          className={`pb-1 hover:text-black ${activeTab === 'mission' ? 'text-black border-b-2 border-blue-500' : ''}`}
+          className={`pb-1 transition-all duration-200 hover:-translate-y-0.5 hover:text-black ${activeTab === 'mission' ? 'text-black border-b-2 border-blue-500 font-semibold' : ''}`}
           onClick={() => setActiveTab('mission')}
         >
           Our Mission
@@ -64,29 +64,29 @@ const AboutUs: React.FC = () => {
       {/* Responsive Content Area */}
       <div className="w-full flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16 pt-8">
         {/* Image Collage Card */}
-        <div className="mx-auto sm:h-[460px] h-[300px] overflow-hidden sm:w-7/12 sm:ml-32 z-20 bg-gradient-to-r from-custom-blue to-custom-indigo border border-black rounded-2xl">
+        <div className="mx-auto sm:h-[460px] h-[300px] overflow-hidden sm:w-7/12 sm:ml-32 z-20 bg-gradient-to-r from-custom-blue to-custom-indigo border border-black rounded-2xl shadow-lg">
           <div className="mt-6 p-16 flex justify-center gap-0">
             <img
               src={img1}
-              alt={`Hero Image`}
-              className="sm:w-[300px] sm:h-[450px] w-[300px] h-[250px] border-8 -rotate-12 rounded-2xl"
+              alt="Club discussions"
+              className="sm:w-[300px] sm:h-[450px] w-[300px] h-[250px] border-8 -rotate-12 rounded-2xl shadow-xl transition-all duration-500 hover:rotate-0 hover:scale-105 hover:z-30 hover:shadow-2xl cursor-pointer"
             />
             <img
-                src={img2}
-                alt={`Hero Image`}
-                className="sm:w-[300px] sm:h-[450px] w-[300px] h-[250px] border-8 rounded-2xl z-10 -mt-5 sm:-mt-10 -ml-32"
+              src={img2}
+              alt="Communication session"
+              className="sm:w-[300px] sm:h-[450px] w-[300px] h-[250px] border-8 rounded-2xl z-10 -mt-5 sm:-mt-10 -ml-32 shadow-xl transition-all duration-500 hover:scale-105 hover:z-30 hover:shadow-2xl cursor-pointer"
             />
             <img
-                src={img3}
-                alt={`Hero Image`}
-                className="sm:w-[300px] sm:h-[450px] w-[300px] h-[250px] border-8 rotate-12 rounded-2xl -ml-32"
+              src={img3}
+              alt="Audience participation"
+              className="sm:w-[300px] sm:h-[450px] w-[300px] h-[250px] border-8 rotate-12 rounded-2xl -ml-32 shadow-xl transition-all duration-500 hover:rotate-0 hover:scale-105 hover:z-30 hover:shadow-2xl cursor-pointer"
             /> 
           </div>
         </div>
 
         {/* Text Box Card */}
-        <div className="w-full lg:w-1/4 lg:mr-32 lg:h-[460px] text-left border-black border bg-white rounded-2xl p-6 flex">
-          <div>{tabData[activeTab]}</div>
+        <div className="w-full lg:w-1/4 lg:mr-32 lg:h-[460px] text-left border-black border bg-white rounded-2xl p-6 flex shadow-sm hover:shadow-md transition-shadow duration-300">
+          <div key={activeTab} className="transition-opacity duration-300">{tabData[activeTab]}</div>
         </div>
       </div>
     </section>

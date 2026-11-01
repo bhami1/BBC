@@ -17,10 +17,10 @@ const Navbar: React.FC = () => {
 
   return (
     <div className='w-full flex justify-center'>
-      <nav className="h-16 bg-white absolute top-4 z-50 shadow-lg flex justify-between items-center px-4 md:px-6 rounded-full w-11/12 md:w-auto">
+      <nav className="h-16 bg-white/90 backdrop-blur-md absolute top-4 z-50 shadow-lg border border-gray-100 flex justify-between items-center px-4 md:px-6 rounded-full w-11/12 md:w-auto transition-all duration-300">
         {/* Logo */}
         <Link to="hero" smooth={true} duration={500} className="flex items-center pr-6 cursor-pointer">
-          <img src={reactlogo} alt='logo' className='h-12'/>
+          <img src={reactlogo} alt='logo' className='h-12 hover:scale-105 transition-transform duration-300'/>
         </Link>
 
         {/* Desktop Menu Links */}
@@ -31,7 +31,7 @@ const Navbar: React.FC = () => {
               to={link.to}
               smooth={true}
               duration={500}
-              className="cursor-pointer hover:text-blue-600 transition-colors"
+              className="cursor-pointer hover:text-blue-600 transition-all duration-200 hover:-translate-y-0.5"
             >
               {link.text}
             </Link>
@@ -40,7 +40,7 @@ const Navbar: React.FC = () => {
             to="contact"
             smooth={true}
             duration={500}
-            className="px-4 py-2 bg-blue-500 rounded-full text-white cursor-pointer hover:bg-blue-600 transition-colors"
+            className="px-4 py-2 bg-blue-500 rounded-full text-white cursor-pointer hover:bg-blue-600 hover:shadow-md hover:scale-105 active:scale-95 transition-all duration-200"
           >
             Contact Us
           </Link>
