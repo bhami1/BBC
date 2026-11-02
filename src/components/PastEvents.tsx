@@ -6,6 +6,7 @@ import img4 from '/images/farewell.jpg';
 import img5 from '/images/unleash.jpg';
 import img6 from '/images/avalanche.jpg';
 import img7 from '/images/cr.jpg';
+import { subscribeToGallery } from '../firebase/galleryService';
 
 interface GalleryPhoto {
   id: string;
@@ -14,7 +15,7 @@ interface GalleryPhoto {
   className?: string;
 }
 
-const photos: GalleryPhoto[] = [
+const defaultPhotos: GalleryPhoto[] = [
   { id: '1', src: img1, alt: 'CET BBC club members outdoor group photo', className: 'sm:col-span-2 lg:col-span-2' },
   { id: '2', src: img2, alt: 'Group discussion and classroom session', className: 'col-span-1' },
   { id: '3', src: img3, alt: 'Communication workshop presentation', className: 'col-span-1' },
@@ -25,15 +26,33 @@ const photos: GalleryPhoto[] = [
 ];
 
 const PastEvents: React.FC = () => {
+  const [photosList, setPhotosList] = useState<GalleryPhoto[]>(defaultPhotos);
   const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
 
-  const handleNext = useCallback(() => {
-    setActivePhotoIndex((prev) => (prev !== null ? (prev + 1) % photos.length : null));
+  useEffect(() => {
+    const unsubscribe = subscribeToGallery((items) => {
+      if (items && items.length > 0) {
+        const formatted: GalleryPhoto[] = items.map((p, idx) => ({
+          id: p.id || String(idx),
+          src: p.src,
+          alt: p.alt || 'CET BBC Club photo',
+          className: idx === 0 ? 'sm:col-span-2 lg:col-span-2' : 'col-span-1',
+        }));
+        setPhotosList(formatted);
+      } else {
+        setPhotosList(defaultPhotos);
+      }
+    });
+    return () => unsubscribe();
   }, []);
 
+  const handleNext = useCallback(() => {
+    setActivePhotoIndex((prev) => (prev !== null ? (prev + 1) % photosList.length : null));
+  }, [photosList.length]);
+
   const handlePrev = useCallback(() => {
-    setActivePhotoIndex((prev) => (prev !== null ? (prev - 1 + photos.length) % photos.length : null));
-  }, []);
+    setActivePhotoIndex((prev) => (prev !== null ? (prev - 1 + photosList.length) % photosList.length : null));
+  }, [photosList.length]);
 
   const handleClose = useCallback(() => {
     setActivePhotoIndex(null);
@@ -73,7 +92,7 @@ const PastEvents: React.FC = () => {
 
         {/* Responsive Gallery Grid */}
         <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {photos.map((photo, index) => (
+          {photosList.map((photo, index) => (
             <div
               key={photo.id}
               onClick={() => setActivePhotoIndex(index)}
@@ -117,7 +136,7 @@ const PastEvents: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <span className="px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-white text-xs font-medium tracking-wide">
-              {activePhotoIndex + 1} / {photos.length}
+              {activePhotoIndex + 1} / {photosList.length}
             </span>
             <button
               onClick={handleClose}
@@ -150,8 +169,8 @@ const PastEvents: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src={photos[activePhotoIndex].src}
-              alt={photos[activePhotoIndex].alt}
+              src={photosList[activePhotoIndex].src}
+              alt={photosList[activePhotoIndex].alt}
               className="max-h-[85vh] max-w-[90vw] object-contain rounded-xl shadow-2xl animate-in fade-in zoom-in-95 duration-200"
             />
           </div>

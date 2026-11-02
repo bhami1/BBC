@@ -1,25 +1,18 @@
 // src/components/Events.tsx
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import DotPattern from "./DotPattern";
 import unleashImg from "/images/unleash.png";
+import { subscribeToEvents, ClubEvent } from "../firebase/eventsService";
 
-interface ClubEvent {
-  title: string;
-  date: string;
-  month: number; // 0-indexed: 10 = November
-  day: number;
-  image: string;
-  category?: string;
-  description?: string;
-}
-
-const upcomingEvents: ClubEvent[] = [
+const defaultUpcomingEvents: ClubEvent[] = [
   {
     title: "Unleash 4.0",
     date: "25th Nov",
+    dateTimestamp: new Date(2026, 10, 25).getTime(),
     month: 10,
     day: 25,
+    year: 2026,
     image: unleashImg,
     category: "Flagship Summit",
     description: "The annual communication, personal development, and confidence summit of CET BBC Club.",
@@ -45,13 +38,25 @@ export default function Events() {
   const now = new Date();
   const [currentDate, setCurrentDate] = useState<Date>(new Date(now.getFullYear(), 10, 1));
   const [selectedDay, setSelectedDay] = useState<number>(25);
+  const [eventsList, setEventsList] = useState<ClubEvent[]>(defaultUpcomingEvents);
+
+  useEffect(() => {
+    const unsubscribe = subscribeToEvents((items) => {
+      if (items && items.length > 0) {
+        setEventsList(items);
+      } else {
+        setEventsList(defaultUpcomingEvents);
+      }
+    });
+    return () => unsubscribe();
+  }, []);
 
   const currentMonthIndex = currentDate.getMonth();
   const currentYear = currentDate.getFullYear();
   const daysInMonth = getDaysInMonth(currentMonthIndex, currentYear);
   const firstDayOffset = getFirstDayOfMonth(currentMonthIndex, currentYear);
 
-  const currentEvent = upcomingEvents.find(
+  const currentEvent = eventsList.find(
     (e) => e.month === currentMonthIndex && e.day === selectedDay
   );
 
@@ -198,7 +203,7 @@ export default function Events() {
               {Array.from({ length: daysInMonth }, (_, i) => {
                 const day = i + 1;
                 const isSelected = day === selectedDay;
-                const hasEvent = upcomingEvents.some(
+                const hasEvent = eventsList.some(
                   (e) => e.month === currentMonthIndex && e.day === day
                 );
 
