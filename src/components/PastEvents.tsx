@@ -6,7 +6,7 @@ import img4 from '/images/farewell.jpg';
 import img5 from '/images/unleash.jpg';
 import img6 from '/images/avalanche.jpg';
 import img7 from '/images/cr.jpg';
-import { subscribeToGallery } from '../firebase/galleryService';
+import { subscribeToGallery } from '../supabase/galleryService';
 
 interface GalleryPhoto {
   id: string;

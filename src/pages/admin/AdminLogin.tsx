@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-
+import { useAuth } from "../../context/AuthContext";
 import logo from "../../assets/bbclogo2.png";
 
 const AdminLogin: React.FC = () => {
-  const [email, setEmail] = useState("admin@bbc.org");
-  const [password, setPassword] = useState("bbc_cet@26");
+  const [identity, setIdentity] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -24,27 +24,13 @@ const AdminLogin: React.FC = () => {
     setSubmitting(true);
 
     try {
-      await login(email.trim(), password);
+      await login(identity.trim(), password);
       navigate("/adminpanel", { replace: true });
     } catch (err: unknown) {
-      const authError = err as { code?: string; message?: string };
-      if (authError.code === "auth/not-authorised") {
-        setError("This account is not authorised to access the admin panel.");
-      } else if (
-        authError.code === "auth/invalid-credential" ||
-        authError.code === "auth/user-not-found" ||
-        authError.code === "auth/wrong-password"
-      ) {
-        setError("Invalid email address or password. Please verify and try again.");
-      } else if (authError.code === "auth/too-many-requests") {
-        setError("Too many unsuccessful login attempts. Please wait a moment and try again.");
-      } else if (authError.code === "auth/configuration-not-found") {
-        setError(
-          "Firebase Authentication is not ready yet. Enable the Email/Password sign-in provider in the Firebase Console for this project."
-        );
-      } else {
-        setError(authError.message || "Failed to log in. Please check your credentials.");
-      }
+      const authError = err as { message?: string };
+      setError(
+        authError.message || "Invalid credentials. Please verify and try again."
+      );
     } finally {
       setSubmitting(false);
     }
@@ -71,7 +57,7 @@ const AdminLogin: React.FC = () => {
           CET BBC Club Admin Panel
         </h2>
         <p className="mt-2 text-sm text-gray-600">
-          Sign in with your authorized administrator credentials
+          Sign in with your administrator credentials
         </p>
       </div>
 
@@ -90,19 +76,19 @@ const AdminLogin: React.FC = () => {
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label htmlFor="email" className="block text-sm font-semibold text-gray-700">
-                Email Address
+              <label htmlFor="identity" className="block text-sm font-semibold text-gray-700">
+                Username or Email
               </label>
               <div className="mt-1">
                 <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
+                  id="identity"
+                  name="identity"
+                  type="text"
+                  autoComplete="username"
                   required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@cetbbc.org"
+                  value={identity}
+                  onChange={(e) => setIdentity(e.target.value)}
+                  placeholder="Username or admin email"
                   className="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-colors"
                 />
               </div>

@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import DotPattern from "./DotPattern";
 import unleashImg from "/images/unleash.png";
-import { subscribeToEvents, ClubEvent } from "../firebase/eventsService";
+import { subscribeToEvents, ClubEvent } from "../supabase/eventsService";
 
 const defaultUpcomingEvents: ClubEvent[] = [
   {

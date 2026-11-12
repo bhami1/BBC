@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
-import { useAuth } from "../../firebase/AuthContext";
+import { useAuth } from "../../context/AuthContext";
 import logo from "../../assets/bbclogo2.png";
 
 const AdminLayout: React.FC = () => {

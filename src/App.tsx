@@ -1,6 +1,6 @@
 import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
 import Home from './pages/Home';
-import { AuthProvider } from './firebase/AuthContext';
+import { AuthProvider } from './context/AuthContext';
 import AdminLogin from './pages/admin/AdminLogin';
 import AdminLayout from './pages/admin/AdminLayout';
 import ProtectedRoute from './pages/admin/ProtectedRoute';
