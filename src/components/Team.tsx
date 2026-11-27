@@ -1,66 +1,298 @@
 // src/components/Team.tsx
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 
-// (Assuming same TeamMember type and teamData structure as before)
-type TeamMember = { name: string; role: string; image: string; };
-const teamData: { [key: string]: TeamMember[] } =  {
-  "Convenors": [ { name: "Karthika", role: "CO-CONVENOR", image: "/executive/Karthika Raj .jpg", }, { name: "Adithyan A S", role: "CONVENOR", image: "/executive/Adithyan A S.jpg", }, { name: "Amina", role: "CO-CONVENOR", image: "/executive/Amina Jubair.jpg", }, ],
-  "Student Advisors": [ { name: "Pranav", role: "Student Advisor", image: "/executive/Pranav.jpg", }],
-  "Program Team": [ { name: "Abhinandana", role: "Event Coordinator", image: "/executive/Abhinandana.jpg", }, { name: "Ephrem", role: "Event Sub-Coordinator", image: "/executive/Ephrem Mathews.jpg", }, ],
-  "Web Team": [ { name: "Naveed Niaz", role: "Web Team Co-Lead", image: "/executive/bbclogo2.png", }, { name: "Anjitha", role: "Web Team Co-Lead", image: "/executive/bbclogo2.png", }, ],
-  "Design & Media": [ { name: "Greeshma", role: "Design Head", image: "/executive/Greeshma.jpg", }, { name: "Nani", role: "Media Head", image: "/executive/Nani B Anand.jpg", }, ],
-  "Content Team": [ { name: "Suparna", role: "Content Head", image: "/executive/Suparna R.jpg", }, ],
-  "Documentation Team": [ { name: "Shivahari", role: "J-SEC", image: "/executive/Shivahari Pradeepkumar.jpg", }, { name: "Akther", role: "G-SEC", image: "/executive/Mohamed Akther.jpg", },],
-  "Marketing Team": [ { name: "Sheba", role: "PR Head", image: "/executive/Sheba Fathima S .jpg", }, ],
-  "Department Reps": [],
+export type TeamMember = {
+  name: string;
+  role: string;
+  title: string;
+  image: string;
+  department: string;
 };
 
-const TeamCard = ({ name, role, image }: TeamMember) => (
-  <div className="group flex flex-col items-center cursor-pointer">
-    <div className="w-64 h-64 md:w-80 md:h-80 rounded-full bg-blue-600 p-3 md:p-4 shadow-md group-hover:shadow-2xl group-hover:scale-105 group-hover:ring-4 group-hover:ring-blue-400/30 transition-all duration-300 overflow-hidden">
-      <img
-        src={image || '/executive/bbclogo2.png'}
-        alt={name}
-        className="w-full h-full object-cover rounded-full transition-transform duration-500 group-hover:scale-110"
-      />
-    </div>
-    <p className="mt-4 font-semibold text-gray-800 text-center text-lg group-hover:text-blue-600 transition-colors duration-200">{name}</p>
-    <div className="mt-1 border border-gray-400 px-3 py-0.5 rounded-full text-xs font-medium text-gray-600 group-hover:border-blue-500 group-hover:text-blue-600 transition-colors duration-200">{role}</div>
-  </div>
-);
+const allMembers: TeamMember[] = [
+  {
+    name: "Adithyan A S",
+    role: "CONVENOR",
+    title: "Convenor",
+    image: "/executive/Adithyan A S.jpg",
+    department: "Executive",
+  },
+  {
+    name: "Karthika Raj",
+    role: "CO-CONVENOR",
+    title: "Co-Convenor",
+    image: "/executive/Karthika Raj .jpg",
+    department: "Executive",
+  },
+  {
+    name: "Amina Jubair",
+    role: "CO-CONVENOR",
+    title: "Co-Convenor",
+    image: "/executive/Amina Jubair.jpg",
+    department: "Executive",
+  },
+  {
+    name: "Pranav",
+    role: "STUDENT ADVISOR",
+    title: "Student Advisor",
+    image: "/executive/Pranav.jpg",
+    department: "Advisory",
+  },
+  {
+    name: "Abhinandana",
+    role: "EVENT COORDINATOR",
+    title: "Event Coordinator",
+    image: "/executive/Abhinandana.jpg",
+    department: "Program Team",
+  },
+  {
+    name: "Ephrem Mathews",
+    role: "SUB-COORDINATOR",
+    title: "Event Sub-Coordinator",
+    image: "/executive/Ephrem Mathews.jpg",
+    department: "Program Team",
+  },
+  {
+    name: "Naveed Niaz",
+    role: "WEB TEAM CO-LEAD",
+    title: "Web Team Co-Lead",
+    image: "/executive/bbclogo2.png",
+    department: "Web Team",
+  },
+  {
+    name: "Anjitha",
+    role: "WEB TEAM CO-LEAD",
+    title: "Web Team Co-Lead",
+    image: "/executive/bbclogo2.png",
+    department: "Web Team",
+  },
+  {
+    name: "Greeshma",
+    role: "DESIGN HEAD",
+    title: "Design Head",
+    image: "/executive/Greeshma.jpg",
+    department: "Design & Media",
+  },
+  {
+    name: "Nani B Anand",
+    role: "MEDIA HEAD",
+    title: "Media Head",
+    image: "/executive/Nani B Anand.jpg",
+    department: "Design & Media",
+  },
+  {
+    name: "Suparna R",
+    role: "CONTENT HEAD",
+    title: "Content Head",
+    image: "/executive/Suparna R.jpg",
+    department: "Content Team",
+  },
+  {
+    name: "Shivahari",
+    role: "J-SEC",
+    title: "J-SEC",
+    image: "/executive/Shivahari Pradeepkumar.jpg",
+    department: "Documentation",
+  },
+  {
+    name: "Mohamed Akther",
+    role: "G-SEC",
+    title: "G-SEC",
+    image: "/executive/Mohamed Akther.jpg",
+    department: "Documentation",
+  },
+  {
+    name: "Sheba Fathima S",
+    role: "PR HEAD",
+    title: "PR Head",
+    image: "/executive/Sheba Fathima S .jpg",
+    department: "Marketing Team",
+  },
+];
+
+// Extract distinct titles in order
+const distinctTitles = [
+  "All",
+  "Convenor",
+  "Co-Convenor",
+  "Student Advisor",
+  "Event Coordinator",
+  "Event Sub-Coordinator",
+  "Web Team Co-Lead",
+  "Design Head",
+  "Media Head",
+  "Content Head",
+  "J-SEC",
+  "G-SEC",
+  "PR Head",
+];
 
 export default function Team() {
-  const [selectedTeam, setSelectedTeam] = useState("Convenors");
-  const teamList = Object.keys(teamData);
+  const [selectedTitle, setSelectedTitle] = useState<string>("Convenor");
+  const rowContainerRef = useRef<HTMLDivElement>(null);
+
+  // Automatically scroll to the first member matching the selected title
+  useEffect(() => {
+    if (selectedTitle === "All") return;
+    const matchIndex = allMembers.findIndex((m) => m.title === selectedTitle);
+    if (matchIndex !== -1 && rowContainerRef.current) {
+      const cards = rowContainerRef.current.children;
+      if (cards[matchIndex]) {
+        (cards[matchIndex] as HTMLElement).scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+          inline: "center",
+        });
+      }
+    }
+  }, [selectedTitle]);
+
+  const handleScroll = (direction: "left" | "right") => {
+    if (rowContainerRef.current) {
+      const scrollAmount = direction === "left" ? -300 : 300;
+      rowContainerRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
+    }
+  };
 
   return (
-    <div id="team" className="min-h-screen bg-gray-50 px-4 sm:px-20 py-12">
-      <div className="text-center md:text-left md:ml-32">
-        <h2 className="text-2xl font-bold mb-4 text-gray-300">OUR TEAM</h2>
-        <h2 className="text-4xl md:text-6xl font-bold text-gray-500">Sailors Of BBC</h2>
+    <section id="team" className="min-h-screen bg-gray-50 py-16 px-4 sm:px-8 lg:px-12 font-satoshi overflow-hidden">
+      {/* Section Headings */}
+      <div className="max-w-6xl mx-auto w-full text-center lg:text-left mb-8">
+        <div className="inline-block px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-600 font-jakarta text-xs font-bold uppercase tracking-widest mb-3">
+          OUR TEAM
+        </div>
+        <h2 className="font-outfit text-4xl sm:text-5xl lg:text-6xl font-black text-gray-800 tracking-tight">
+          Sailors Of BBC
+        </h2>
+        <p className="font-jakarta text-gray-500 text-base sm:text-lg mt-3 max-w-xl">
+          Meet the minds and leaders driving the Better By Choice community forward.
+        </p>
       </div>
 
-      <div className="flex flex-col-reverse lg:flex-row justify-center mt-12 md:mt-24 gap-12">
-        {/* Team Member Grid (Left side on desktop) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-12 flex-1 justify-items-center">
-          {teamData[selectedTeam].length > 0 ? (
-            teamData[selectedTeam].map((member) => <TeamCard key={member.name} {...member} />)
-          ) : (
-            <p className="text-gray-500 col-span-full text-center text-lg">No members added yet.</p>
-          )}
+      <div className="max-w-6xl mx-auto w-full space-y-6">
+        {/* Title Selection Bar */}
+        <div className="relative">
+          <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+            {distinctTitles.map((title) => {
+              const isTitleSelected = selectedTitle === title;
+              return (
+                <button
+                  key={title}
+                  onClick={() => setSelectedTitle(title)}
+                  className={`whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-jakarta font-semibold transition-all duration-200 cursor-pointer ${
+                    isTitleSelected
+                      ? "bg-blue-600 text-white shadow-md shadow-blue-500/20 scale-105"
+                      : "bg-white text-gray-600 hover:text-blue-600 border border-gray-200/90 hover:border-blue-200"
+                  }`}
+                >
+                  {title}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Team Selection Buttons (Right side on desktop) */}
-        <div className="flex flex-col gap-2 items-center lg:items-start">
-          {teamList.map((item) => (
-            <button key={item} onClick={() => setSelectedTeam(item)}
-              className={`px-5 py-2 w-72 h-14 text-xl rounded-xl text-left font-medium border shadow-sm transition-all duration-200 hover:translate-x-1.5 ${selectedTeam === item ? "bg-blue-600 text-white shadow-md border-blue-600" : "bg-white text-gray-700 hover:bg-gray-100 border-gray-200"}`}>
-              {item}
+        {/* Row Header with Scroll Buttons */}
+        <div className="flex items-center justify-between px-1 pt-2">
+          <span className="text-xs font-jakarta font-bold uppercase tracking-wider text-gray-400">
+            {selectedTitle === "All"
+              ? "All Core Members"
+              : `Showing: ${selectedTitle} (Holders enlarged)`}
+          </span>
+
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => handleScroll("left")}
+              aria-label="Scroll left"
+              className="p-2 rounded-full bg-white border border-gray-200 text-gray-600 hover:text-blue-600 hover:border-blue-300 shadow-xs transition-colors cursor-pointer"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
             </button>
-          ))}
+            <button
+              onClick={() => handleScroll("right")}
+              aria-label="Scroll right"
+              className="p-2 rounded-full bg-white border border-gray-200 text-gray-600 hover:text-blue-600 hover:border-blue-300 shadow-xs transition-colors cursor-pointer"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        {/* Everyone Displayed as a Continuous Row */}
+        <div className="relative py-4">
+          <div
+            ref={rowContainerRef}
+            className="flex items-center gap-5 sm:gap-6 overflow-x-auto py-8 px-4 scroll-smooth scrollbar-none"
+            style={{ scrollSnapType: "x mandatory" }}
+          >
+            {allMembers.map((member) => {
+              const isMatch = selectedTitle === "All" || member.title === selectedTitle;
+
+              return (
+                <div
+                  key={member.name}
+                  onClick={() => setSelectedTitle(member.title)}
+                  style={{ scrollSnapAlign: "center" }}
+                  className={`shrink-0 rounded-2xl flex flex-col items-center text-center cursor-pointer transition-all duration-300 select-none ${
+                    isMatch
+                      ? "w-56 sm:w-64 p-5 bg-white border-2 border-blue-600 shadow-2xl shadow-blue-500/20 scale-110 sm:scale-115 -translate-y-2 z-20 opacity-100 ring-4 ring-blue-500/10"
+                      : "w-44 sm:w-48 p-4 bg-white/80 border border-gray-200/90 shadow-sm opacity-60 hover:opacity-95 hover:bg-white hover:scale-100 scale-95"
+                  }`}
+                >
+                  {/* Member Photo (Enlarged when title matches) */}
+                  <div
+                    className={`relative rounded-full overflow-hidden transition-all duration-300 ${
+                      isMatch
+                        ? "w-24 h-24 sm:w-28 sm:h-28 ring-4 ring-blue-600 ring-offset-2 shadow-lg"
+                        : "w-16 h-16 sm:w-20 sm:h-20 bg-gray-100"
+                    }`}
+                  >
+                    <img
+                      src={member.image || "/executive/bbclogo2.png"}
+                      alt={member.name}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+
+                  {/* Member Name */}
+                  <h4
+                    className={`mt-3 font-outfit font-bold tracking-tight line-clamp-1 transition-all ${
+                      isMatch
+                        ? "text-base sm:text-lg text-blue-600"
+                        : "text-xs sm:text-sm text-gray-800"
+                    }`}
+                  >
+                    {member.name}
+                  </h4>
+
+                  {/* Member Role / Title Below Photo & Name */}
+                  <div
+                    className={`mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-jakarta font-semibold tracking-wide border transition-colors ${
+                      isMatch
+                        ? "bg-blue-50 text-blue-700 border-blue-200 shadow-xs"
+                        : "bg-gray-50 text-gray-500 border-gray-200"
+                    }`}
+                  >
+                    {member.role}
+                  </div>
+
+                  {/* Active Title Badge */}
+                  {isMatch && (
+                    <span className="mt-2 text-[10px] font-jakarta font-bold uppercase tracking-wider text-blue-600">
+                      ★ {member.title}
+                    </span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

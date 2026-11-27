@@ -12,17 +12,17 @@ interface GalleryPhoto {
   id: string;
   src: string;
   alt: string;
-  className?: string;
+  caption?: string;
 }
 
 const defaultPhotos: GalleryPhoto[] = [
-  { id: '1', src: img1, alt: 'CET BBC club members outdoor group photo', className: 'sm:col-span-2 lg:col-span-2' },
-  { id: '2', src: img2, alt: 'Group discussion and classroom session', className: 'col-span-1' },
-  { id: '3', src: img3, alt: 'Communication workshop presentation', className: 'col-span-1' },
-  { id: '4', src: img4, alt: 'BBC Farewell event celebration', className: 'col-span-1' },
-  { id: '5', src: img5, alt: 'Unleash event presentation on stage', className: 'col-span-1' },
-  { id: '6', src: img6, alt: 'BBC Avalanche flagship event on campus', className: 'col-span-1' },
-  { id: '7', src: img7, alt: 'Club gathering in seminar hall auditorium', className: 'sm:col-span-1 lg:col-span-2' },
+  { id: 'def-1', src: img1, alt: 'CET BBC club members outdoor group photo', caption: 'Club Members Gathering' },
+  { id: 'def-2', src: img2, alt: 'Group discussion and classroom session', caption: 'Interactive Classroom Discussion' },
+  { id: 'def-3', src: img3, alt: 'Communication workshop presentation', caption: 'Communication Workshop' },
+  { id: 'def-4', src: img4, alt: 'BBC Farewell event celebration', caption: 'BBC Farewell Celebration' },
+  { id: 'def-5', src: img5, alt: 'Unleash event presentation on stage', caption: 'Unleash Summit Presentation' },
+  { id: 'def-6', src: img6, alt: 'BBC Avalanche flagship event on campus', caption: 'Avalanche Campus Event' },
+  { id: 'def-7', src: img7, alt: 'Club gathering in seminar hall auditorium', caption: 'Seminar Hall Session' },
 ];
 
 const PastEvents: React.FC = () => {
@@ -32,13 +32,20 @@ const PastEvents: React.FC = () => {
   useEffect(() => {
     const unsubscribe = subscribeToGallery((items) => {
       if (items && items.length > 0) {
-        const formatted: GalleryPhoto[] = items.map((p, idx) => ({
-          id: p.id || String(idx),
+        // Map uploaded items from Supabase
+        const uploaded: GalleryPhoto[] = items.map((p, idx) => ({
+          id: p.id || `upload-${idx}`,
           src: p.src,
-          alt: p.alt || 'CET BBC Club photo',
-          className: idx === 0 ? 'sm:col-span-2 lg:col-span-2' : 'col-span-1',
+          alt: p.alt || p.caption || 'CET BBC Club photo',
+          caption: p.caption || p.alt || 'CET BBC Club photo',
         }));
-        setPhotosList(formatted);
+
+        // Preserve already existing default images alongside uploaded ones
+        const combined = [
+          ...uploaded,
+          ...defaultPhotos.filter((def) => !uploaded.some((u) => u.src === def.src)),
+        ];
+        setPhotosList(combined);
       } else {
         setPhotosList(defaultPhotos);
       }
@@ -78,43 +85,51 @@ const PastEvents: React.FC = () => {
   }, [activePhotoIndex, handleClose, handleNext, handlePrev]);
 
   return (
-    <section id="past-events" className="min-h-screen bg-gray-50 p-4 lg:p-10 font-satoshi">
-      {/* Responsive Headings */}
-      <div className="text-center lg:text-left lg:ml-32">
-        <h2 className="text-2xl font-bold mb-4 text-gray-300">GALLERY</h2>
-        <h2 className="text-4xl lg:text-6xl font-bold mb-4 text-gray-500">Refreshing Memories</h2>
+    <section id="past-events" className="min-h-screen bg-gray-50 py-16 px-4 sm:px-8 lg:px-12 font-satoshi">
+      {/* Section Header */}
+      <div className="max-w-7xl mx-auto text-center lg:text-left mb-10">
+        <div className="inline-block px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-600 font-jakarta text-xs font-bold uppercase tracking-widest mb-3">
+          GALLERY
+        </div>
+        <h2 className="font-outfit text-4xl sm:text-5xl lg:text-6xl font-black text-gray-800 tracking-tight">
+          Refreshing Memories
+        </h2>
+        <p className="font-jakarta text-gray-500 text-base sm:text-lg mt-3 max-w-xl">
+          Highlights, memorable milestones, and moments captured across our sessions.
+        </p>
       </div>
 
-      {/* Responsive Main Content Area */}
-      <div className="mx-auto lg:mx-32 mt-10 flex gap-8">
-        {/* Decorative Brand Gradient Bar */}
-        <div className="hidden lg:block bg-gradient-to-b from-custom-blue to-custom-indigo w-3 rounded-full shrink-0 self-stretch"></div>
-
-        {/* Responsive Gallery Grid */}
-        <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* Clean, Neat Gallery Grid */}
+      <div className="max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
           {photosList.map((photo, index) => (
             <div
               key={photo.id}
               onClick={() => setActivePhotoIndex(index)}
-              className={`group relative overflow-hidden rounded-2xl bg-white border border-gray-200/80 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer ${photo.className || ''}`}
+              className="group relative h-64 sm:h-72 overflow-hidden rounded-2xl bg-white border border-gray-200/90 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer"
             >
               <img
                 src={photo.src}
                 alt={photo.alt}
                 loading="lazy"
-                className="w-full h-64 sm:h-72 object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
               />
-              {/* Subtle hover gradient and action indicator */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-end p-4">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 text-gray-900 text-xs font-semibold shadow-sm backdrop-blur-sm">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <polyline points="9 21 3 21 3 15"></polyline>
-                    <line x1="21" y1="3" x2="14" y2="10"></line>
-                    <line x1="3" y1="21" x2="10" y2="14"></line>
-                  </svg>
-                  View
-                </span>
+
+              {/* Clean gradient overlay with caption on hover */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                <p className="text-white text-xs sm:text-sm font-medium line-clamp-2 drop-shadow-sm font-jakarta">
+                  {photo.caption || photo.alt}
+                </p>
+                <div className="mt-2 flex items-center justify-between text-white/80 text-[11px] font-semibold">
+                  <span className="inline-flex items-center gap-1 text-blue-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    Expand
+                  </span>
+                  <span>#{index + 1}</span>
+                </div>
               </div>
             </div>
           ))}
@@ -165,14 +180,19 @@ const PastEvents: React.FC = () => {
 
           {/* Active Image */}
           <div
-            className="relative max-w-5xl max-h-[85vh] flex items-center justify-center"
+            className="relative max-w-5xl max-h-[85vh] flex flex-col items-center justify-center"
             onClick={(e) => e.stopPropagation()}
           >
             <img
               src={photosList[activePhotoIndex].src}
               alt={photosList[activePhotoIndex].alt}
-              className="max-h-[85vh] max-w-[90vw] object-contain rounded-xl shadow-2xl animate-in fade-in zoom-in-95 duration-200"
+              className="max-h-[80vh] max-w-[90vw] object-contain rounded-xl shadow-2xl animate-in fade-in zoom-in-95 duration-200"
             />
+            {photosList[activePhotoIndex].caption && (
+              <p className="mt-3 text-white/90 text-sm font-jakarta text-center px-4 py-1.5 rounded-full bg-black/50 backdrop-blur-sm max-w-xl">
+                {photosList[activePhotoIndex].caption}
+              </p>
+            )}
           </div>
 
           {/* Next Button */}

@@ -6,6 +6,7 @@ import AdminLayout from './pages/admin/AdminLayout';
 import ProtectedRoute from './pages/admin/ProtectedRoute';
 import EventsManager from './pages/admin/EventsManager';
 import GalleryManager from './pages/admin/GalleryManager';
+import PostersManager from './pages/admin/PostersManager';
 
 const App = () => {
   return (
@@ -23,6 +24,7 @@ const App = () => {
             <Route element={<AdminLayout />}>
               <Route index element={<Navigate to="/adminpanel/events" replace />} />
               <Route path="events" element={<EventsManager />} />
+              <Route path="posters" element={<PostersManager />} />
               <Route path="gallery" element={<GalleryManager />} />
             </Route>
           </Route>

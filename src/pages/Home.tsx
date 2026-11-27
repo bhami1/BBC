@@ -1,6 +1,7 @@
 // Home.tsx
 
 import React from 'react';
+import SplashScreen from '../components/SplashScreen';
 import Navbar from '../components/Navbar';
 import HeroSection from '../components/HeroSection';
 import AboutUs from '../components/AboutUs';
@@ -12,6 +13,7 @@ import ContactSection from '../components/ContactSection';
 const Home: React.FC = () => {
   return (
     <>
+      <SplashScreen />
       <Navbar/>
       <div id="hero">
         <HeroSection />

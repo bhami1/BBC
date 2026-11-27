@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-scroll';
 import DotPattern from '../components/DotPattern';
 import boldImg from '/images/bold.webp';
-import unleashImg from '/images/unleash.png';
+import middleImg from '/images/middleimg.jpg';
 import confidentImg from '/images/confident.webp';
 
 const HeroSection: React.FC = () => {
@@ -75,11 +75,11 @@ const HeroSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Card 2: UNLEASH (Center, Raised) */}
+          {/* Card 2: MIDDLE (Center, Raised) */}
           <div className="relative group w-[140px] h-[220px] sm:w-[205px] sm:h-[315px] lg:w-[240px] lg:h-[370px] mb-8 sm:mb-12 bg-white border-4 sm:border-8 border-white rounded-2xl shadow-2xl overflow-hidden z-20 animate-float-slow transition-all duration-500 hover:scale-105 hover:z-30 cursor-pointer">
             <img
-              src={unleashImg}
-              alt="Unleash with BBC"
+              src={middleImg}
+              alt="BBC Unleash"
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
             <div className="absolute bottom-2 left-1/2 -translate-x-1/2 px-2.5 sm:px-3 py-0.5 rounded-full bg-blue-600/90 backdrop-blur-sm text-white text-[10px] sm:text-xs font-bold tracking-wider uppercase shadow">
