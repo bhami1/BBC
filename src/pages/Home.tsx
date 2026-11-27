@@ -11,6 +11,12 @@ import Team from '../components/Team';
 import ContactSection from '../components/ContactSection';
 
 const Home: React.FC = () => {
+  React.useEffect(() => {
+    if (!window.location.hash) {
+      window.scrollTo(0, 0);
+    }
+  }, []);
+
   return (
     <>
       <SplashScreen />

@@ -132,17 +132,27 @@ export default function Team() {
   const [selectedTitle, setSelectedTitle] = useState<string>("Convenor");
   const rowContainerRef = useRef<HTMLDivElement>(null);
 
-  // Automatically scroll to the first member matching the selected title
+  const isInitialMount = useRef(true);
+
+  // Scroll only the horizontal row container when user actively changes title
   useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
+
     if (selectedTitle === "All") return;
     const matchIndex = allMembers.findIndex((m) => m.title === selectedTitle);
-    if (matchIndex !== -1 && rowContainerRef.current) {
-      const cards = rowContainerRef.current.children;
-      if (cards[matchIndex]) {
-        (cards[matchIndex] as HTMLElement).scrollIntoView({
+    const container = rowContainerRef.current;
+    if (matchIndex !== -1 && container) {
+      const cards = container.children;
+      const targetCard = cards[matchIndex] as HTMLElement;
+      if (targetCard) {
+        const scrollPosition =
+          targetCard.offsetLeft - container.offsetWidth / 2 + targetCard.offsetWidth / 2;
+        container.scrollTo({
+          left: Math.max(0, scrollPosition),
           behavior: "smooth",
-          block: "nearest",
-          inline: "center",
         });
       }
     }

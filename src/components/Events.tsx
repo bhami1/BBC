@@ -106,7 +106,7 @@ export default function Events() {
           Mark Your Calendars
         </h2>
         <p className="font-jakarta text-gray-500 text-base sm:text-lg mt-3 max-w-xl">
-          Stay in tune with our regular workshops, discussions, and upcoming event posters.
+          Stay in tune with our regular workshops, discussions, and upcoming events.
         </p>
       </div>
 
@@ -176,7 +176,7 @@ export default function Events() {
                     {/* Top Badges */}
                     <div className="absolute top-4 inset-x-4 flex items-center justify-between">
                       <span className="px-3 py-1 rounded-full bg-blue-600/90 text-white text-xs font-jakarta font-bold uppercase tracking-wider shadow backdrop-blur-sm">
-                        Upcoming Event Poster
+                        Upcoming Event
                       </span>
                       {postersList.length > 1 && (
                         <span className="px-2.5 py-1 rounded-full bg-black/60 text-white/90 text-[11px] font-jakarta font-medium backdrop-blur-sm">
