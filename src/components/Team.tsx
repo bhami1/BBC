@@ -208,7 +208,7 @@ export default function Team() {
           <span className="text-xs font-jakarta font-bold uppercase tracking-wider text-gray-400">
             {selectedTitle === "All"
               ? "All Core Members"
-              : `Showing: ${selectedTitle} (Holders enlarged)`}
+              : `Showing: ${selectedTitle} (Holders)`}
           </span>
 
           <div className="flex items-center gap-2">
