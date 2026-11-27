@@ -254,11 +254,10 @@ export default function Events() {
                       <button
                         onClick={() => {
                           setCurrentDate(new Date(currentYear, 10, 1));
-                          setSelectedDay(25);
                         }}
                         className="px-4 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 font-jakarta text-xs font-semibold rounded-full transition-colors cursor-pointer"
                       >
-                        Check Nov 25 Event &rarr;
+                        
                       </button>
                     </div>
                   </div>
